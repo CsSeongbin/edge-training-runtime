@@ -4,6 +4,10 @@ on: [push, pull_request]
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   host:
     runs-on: ubuntu-latest
@@ -29,24 +33,46 @@ jobs:
       - name: Compare tiled Llama and validate production READY
         run: |
           base=src/training_workload
-          common=(-std=c++20 -O2 -DMOBILE_FT_BUILD_ID='"test"' -I"$base/benchmark" +            -I"$base/native" -I"$base/native/include" -I"$base/native/third_party/opencl")
+          common=(
+            -std=c++20 -O2 -DMOBILE_FT_BUILD_ID='"test"'
+            -I"$base/benchmark" -I"$base/native" -I"$base/native/include"
+            -I"$base/native/third_party/opencl"
+          )
           sources=("$base/native/src/"{trace,common,io}.cpp)
           c++ "${common[@]}" tests/tiled_host.cpp "${sources[@]}" -ldl -o "$RUNNER_TEMP/tiled-host"
           python tests/check_tiled_llama.py "$RUNNER_TEMP/tiled-host"
-          c++ "${common[@]}" tests/production_host.cpp "$base/benchmark/native_backend.cpp" +            "${sources[@]}" "$base/native/src/"{backend,cpu_matmul}.cpp -ldl -o "$RUNNER_TEMP/production-host"
+          c++ "${common[@]}" tests/production_host.cpp "$base/benchmark/native_backend.cpp" \
+            "${sources[@]}" "$base/native/src/"{backend,cpu_matmul}.cpp -ldl -o "$RUNNER_TEMP/production-host"
           python tests/check_production_ready.py "$RUNNER_TEMP/production-host"
       - run: training-plan examples/smoke/graph.json examples/smoke/profile.json out/plan --plan-only
 
   android:
     runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: "30.0.16248370"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: python -m pip install .
-      - run: sdkmanager 'ndk;30.0.16248370'
-      - run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ""
+      - name: Install Android NDK
+        run: |
+          sdkmanager --sdk_root="$ANDROID_HOME" --install "ndk;$NDK_VERSION"
+          ndk_home="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [[ ! -x "$ndk_home/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" ||
+                ! -f "$ndk_home/build/cmake/android.toolchain.cmake" ]]; then
+            echo "::error::NDK $NDK_VERSION is missing the compiler or CMake toolchain at $ndk_home"
+            exit 1
+          fi
+          echo "ANDROID_NDK_HOME=$ndk_home" >> "$GITHUB_ENV"
       - run: training-plan examples/smoke/graph.json examples/smoke/profile.json out/smoke
       - run: file out/smoke/workload_runtime | grep -i aarch64
       - run: training-runtime-build out/optimized-runtime --optimized
