@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-training-runtime"
+version = "0.1.0"
+description = "Physical training graphs, transfer planning and Android execution for edge devices"
+readme = "docs/README.md"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+capture = ["torch==2.2.0", "transformers==4.48.0", "numpy<2"]
+
+[project.scripts]
+training-analyze = "training_workload.analyze:main"
+training-capture = "training_workload.capture_step:main"
+training-prepare = "training_workload.runtime.prepare:main"
+training-collect = "training_workload.benchmark.collect:main"
+training-plan = "training_workload.planner.__main__:main"
+training-runtime-build = "training_workload.runtime.build:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "training_workload",
+    "training_workload.benchmark",
+    "training_workload.docs",
+    "training_workload.graph",
+    "training_workload.planner",
+    "training_workload.runtime",
+]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"training_workload.docs" = "docs"
+
+[tool.setuptools.package-data]
+"training_workload.docs" = ["*.md"]

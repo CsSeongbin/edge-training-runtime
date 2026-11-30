@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bin -text
+*.a -text
+examples/smoke/graph.json -text

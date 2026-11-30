@@ -1,0 +1,11 @@
+{
+  "checkpoint": "meta-llama/Llama-3.1-8B",
+  "config": {
+    "model_type": "llama", "hidden_size": 4096, "intermediate_size": 14336,
+    "num_hidden_layers": 32, "num_attention_heads": 32, "num_key_value_heads": 8,
+    "vocab_size": 128256, "tie_word_embeddings": false, "rms_norm_eps": 0.00001,
+    "attention_bias": false, "mlp_bias": false, "hidden_act": "silu",
+    "max_position_embeddings": 131072, "rope_theta": 500000.0,
+    "rope_scaling": {"rope_type": "llama3", "factor": 8.0, "low_freq_factor": 1.0, "high_freq_factor": 4.0, "original_max_position_embeddings": 8192}
+  }
+}

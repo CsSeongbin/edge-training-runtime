@@ -1,0 +1,1 @@
+{"enabled_pus": ["cpu"], "execution_mode": "host_test", "memory_backend": "host_test"}

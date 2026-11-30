@@ -1,0 +1,385 @@
+{
+  "checkpoint": "meta-llama/Llama-3.1-8B",
+  "batch": 1,
+  "sequence_length": 1024,
+  "training": "full",
+  "weight_mode": "packed_split",
+  "attention": {
+    "policy": "restore",
+    "short_rows": "active",
+    "tile": 512,
+    "blocks": 2,
+    "restore_forward": 63242240,
+    "restore_backward": 67174400,
+    "saved_p_workspace": 67108864,
+    "saved_cells": 25165824
+  },
+  "vocabulary": {
+    "graph_rows": 512,
+    "capacity": 512,
+    "panel": 8192,
+    "panels": 16,
+    "native_bytes": 160694272,
+    "ce": "gpu",
+    "ce_staging_bytes": 4096,
+    "host_bytes": 10452992
+  },
+  "embedding": "resident",
+  "operations": [
+    {
+      "phase": "backward",
+      "op": "aten._to_copy.default",
+      "calls": 130
+    },
+    {
+      "phase": "backward",
+      "op": "aten._unsafe_view.default",
+      "calls": 64
+    },
+    {
+      "phase": "backward",
+      "op": "aten.add.Tensor",
+      "calls": 353
+    },
+    {
+      "phase": "backward",
+      "op": "aten.clone.default",
+      "calls": 64
+    },
+    {
+      "phase": "backward",
+      "op": "aten.copy_.default",
+      "calls": 291
+    },
+    {
+      "phase": "backward",
+      "op": "aten.detach.default",
+      "calls": 97
+    },
+    {
+      "phase": "backward",
+      "op": "aten.div.Scalar",
+      "calls": 65
+    },
+    {
+      "phase": "backward",
+      "op": "aten.embedding_dense_backward.default",
+      "calls": 1
+    },
+    {
+      "phase": "backward",
+      "op": "aten.expand.default",
+      "calls": 65
+    },
+    {
+      "phase": "backward",
+      "op": "aten.mul.Scalar",
+      "calls": 130
+    },
+    {
+      "phase": "backward",
+      "op": "aten.mul.Tensor",
+      "calls": 582
+    },
+    {
+      "phase": "backward",
+      "op": "aten.neg.default",
+      "calls": 64
+    },
+    {
+      "phase": "backward",
+      "op": "aten.new_empty_strided.default",
+      "calls": 291
+    },
+    {
+      "phase": "backward",
+      "op": "aten.pow.Tensor_Scalar",
+      "calls": 130
+    },
+    {
+      "phase": "backward",
+      "op": "aten.silu_backward.default",
+      "calls": 32
+    },
+    {
+      "phase": "backward",
+      "op": "aten.slice.Tensor",
+      "calls": 128
+    },
+    {
+      "phase": "backward",
+      "op": "aten.slice_backward.default",
+      "calls": 128
+    },
+    {
+      "phase": "backward",
+      "op": "aten.sum.dim_IntList",
+      "calls": 130
+    },
+    {
+      "phase": "backward",
+      "op": "aten.transpose.int",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "aten.view.default",
+      "calls": 129
+    },
+    {
+      "phase": "backward",
+      "op": "dk_accumulate",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "dk_matmul",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "dp_matmul",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "dq_accumulate",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "dq_matmul",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "dv_accumulate",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "dv_matmul",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "projection_dw",
+      "calls": 224
+    },
+    {
+      "phase": "backward",
+      "op": "projection_dx",
+      "calls": 224
+    },
+    {
+      "phase": "backward",
+      "op": "publish_dq",
+      "calls": 64
+    },
+    {
+      "phase": "backward",
+      "op": "publish_kv_grads",
+      "calls": 32
+    },
+    {
+      "phase": "backward",
+      "op": "qk_matmul_restore_p",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "restore_probability",
+      "calls": 96
+    },
+    {
+      "phase": "backward",
+      "op": "row_delta",
+      "calls": 64
+    },
+    {
+      "phase": "backward",
+      "op": "softmax_backward",
+      "calls": 96
+    },
+    {
+      "phase": "forward",
+      "op": "aten._to_copy.default",
+      "calls": 133
+    },
+    {
+      "phase": "forward",
+      "op": "aten._unsafe_view.default",
+      "calls": 1
+    },
+    {
+      "phase": "forward",
+      "op": "aten.add.Tensor",
+      "calls": 193
+    },
+    {
+      "phase": "forward",
+      "op": "aten.arange.start",
+      "calls": 1
+    },
+    {
+      "phase": "forward",
+      "op": "aten.bmm.default",
+      "calls": 1
+    },
+    {
+      "phase": "forward",
+      "op": "aten.cat.default",
+      "calls": 65
+    },
+    {
+      "phase": "forward",
+      "op": "aten.cos.default",
+      "calls": 1
+    },
+    {
+      "phase": "forward",
+      "op": "aten.detach.default",
+      "calls": 98
+    },
+    {
+      "phase": "forward",
+      "op": "aten.embedding.default",
+      "calls": 1
+    },
+    {
+      "phase": "forward",
+      "op": "aten.expand.default",
+      "calls": 3
+    },
+    {
+      "phase": "forward",
+      "op": "aten.mean.dim",
+      "calls": 65
+    },
+    {
+      "phase": "forward",
+      "op": "aten.mul.Tensor",
+      "calls": 292
+    },
+    {
+      "phase": "forward",
+      "op": "aten.neg.default",
+      "calls": 64
+    },
+    {
+      "phase": "forward",
+      "op": "aten.pow.Tensor_Scalar",
+      "calls": 65
+    },
+    {
+      "phase": "forward",
+      "op": "aten.rsqrt.default",
+      "calls": 65
+    },
+    {
+      "phase": "forward",
+      "op": "aten.silu.default",
+      "calls": 32
+    },
+    {
+      "phase": "forward",
+      "op": "aten.sin.default",
+      "calls": 1
+    },
+    {
+      "phase": "forward",
+      "op": "aten.slice.Tensor",
+      "calls": 131
+    },
+    {
+      "phase": "forward",
+      "op": "aten.transpose.int",
+      "calls": 97
+    },
+    {
+      "phase": "forward",
+      "op": "aten.unsqueeze.default",
+      "calls": 68
+    },
+    {
+      "phase": "forward",
+      "op": "aten.view.default",
+      "calls": 130
+    },
+    {
+      "phase": "forward",
+      "op": "causal_softmax",
+      "calls": 96
+    },
+    {
+      "phase": "forward",
+      "op": "projection_forward",
+      "calls": 224
+    },
+    {
+      "phase": "forward",
+      "op": "publish_attention",
+      "calls": 32
+    },
+    {
+      "phase": "forward",
+      "op": "pv_accumulate",
+      "calls": 96
+    },
+    {
+      "phase": "forward",
+      "op": "pv_matmul",
+      "calls": 96
+    },
+    {
+      "phase": "forward",
+      "op": "qk_matmul",
+      "calls": 96
+    },
+    {
+      "phase": "forward",
+      "op": "store_query",
+      "calls": 64
+    },
+    {
+      "phase": "optimizer",
+      "op": "adamw",
+      "calls": 291
+    },
+    {
+      "phase": "optimizer",
+      "op": "repack_updated_weight",
+      "calls": 480
+    },
+    {
+      "phase": "optimizer",
+      "op": "step_increment",
+      "calls": 1
+    },
+    {
+      "phase": "vocab",
+      "op": "publish_vocab_dx",
+      "calls": 2
+    },
+    {
+      "phase": "vocab",
+      "op": "shifted_cross_entropy_inplace",
+      "calls": 2
+    },
+    {
+      "phase": "vocab",
+      "op": "vocab_dw_panel_accumulate",
+      "calls": 32
+    },
+    {
+      "phase": "vocab",
+      "op": "vocab_dx_panel_accumulate",
+      "calls": 32
+    },
+    {
+      "phase": "vocab",
+      "op": "vocab_matmul",
+      "calls": 32
+    }
+  ]
+}

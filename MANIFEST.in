@@ -1,0 +1,8 @@
+recursive-include src *.json *.md *.cpp *.h *.hpp *.inc *.txt CMakeLists.txt
+include src/training_workload/native/prebuilt/android-arm64/libworkload_optimized.a
+recursive-include licenses *.txt
+recursive-include docs *.md
+include THIRD_PARTY.md
+recursive-include examples *
+recursive-include tests *.py *.cpp
+recursive-include inventories *.json *.md

@@ -1,0 +1,952 @@
+{
+  "model": "meta-llama/Llama-3.2-3B",
+  "batch": 1,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "embedding": "resident",
+  "attention_state": "restore",
+  "vocab_ce": "gpu",
+  "vocab_graph_rows": 512,
+  "runs": [
+    {
+      "sequence": 256,
+      "weight_mode": "packed_split",
+      "attention_tiles_per_layer": 1,
+      "vocab_chunk_rows": [
+        256
+      ],
+      "weight_payload_bytes": 13631510528,
+      "peak": {
+        "bytes": 15302487304,
+        "phase": "vocab",
+        "operator_index": 4430,
+        "op": "vocab_matmul",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 1407133696,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 688128,
+          "workspace": 165899264
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 15327675656,
+        "phase": "backward",
+        "operator_index": 4467,
+        "op": "aten.mul.Tensor",
+        "role": "model.norm",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 1414995968,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 688128,
+          "activation": 0,
+          "workspace": 183225344
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 17326080,
+        "vocab": 165899264
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 15139733768,
+          "phase": "forward",
+          "operator_index": 4428,
+          "op": "aten._to_copy.default",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 1410279424,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 688128,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 15302487304,
+          "phase": "vocab",
+          "operator_index": 4430,
+          "op": "vocab_matmul",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 1407133696,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 688128,
+            "workspace": 165899264
+          }
+        },
+        "backward": {
+          "bytes": 15144450312,
+          "phase": "backward",
+          "operator_index": 4467,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 1414995968,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 688128,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 13753080072,
+          "phase": "optimizer",
+          "operator_index": 11415,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 256,
+      "weight_mode": "native_shared",
+      "attention_tiles_per_layer": 1,
+      "vocab_chunk_rows": [
+        256
+      ],
+      "weight_payload_bytes": 6449813504,
+      "peak": {
+        "bytes": 8171121928,
+        "phase": "vocab",
+        "operator_index": 4627,
+        "op": "vocab_matmul",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 1407133696,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 688128,
+          "workspace": 165899264
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 8188448008,
+        "phase": "vocab",
+        "operator_index": 4626,
+        "op": "transpose_copy",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 1407133696,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 688128,
+          "workspace": 183225344
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 17326080,
+        "vocab": 165899264
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 7999450376,
+          "phase": "forward",
+          "operator_index": 4601,
+          "op": "projection_forward",
+          "role": "model.layers.27.mlp.down_proj",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 1401361408,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 688128,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 8171121928,
+          "phase": "vocab",
+          "operator_index": 4627,
+          "op": "vocab_matmul",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 1407133696,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 688128,
+            "workspace": 165899264
+          }
+        },
+        "backward": {
+          "bytes": 7962753288,
+          "phase": "backward",
+          "operator_index": 4679,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 1414995968,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 688128,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 6571383048,
+          "phase": "optimizer",
+          "operator_index": 11627,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 512,
+      "weight_mode": "packed_split",
+      "attention_tiles_per_layer": 1,
+      "vocab_chunk_rows": [
+        512
+      ],
+      "weight_payload_bytes": 13631510528,
+      "peak": {
+        "bytes": 16710312200,
+        "phase": "vocab",
+        "operator_index": 4430,
+        "op": "vocab_matmul",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 2814267392,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 1376256,
+          "workspace": 165902336
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 16773271816,
+        "phase": "backward",
+        "operator_index": 4467,
+        "op": "aten.mul.Tensor",
+        "role": "model.norm",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 2829991936,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 1376256,
+          "activation": 0,
+          "workspace": 213137408
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 47235072,
+        "vocab": 165902336
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 16550701320,
+          "phase": "forward",
+          "operator_index": 4428,
+          "op": "aten._to_copy.default",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 2820558848,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 1376256,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 16710312200,
+          "phase": "vocab",
+          "operator_index": 4430,
+          "op": "vocab_matmul",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 2814267392,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 1376256,
+            "workspace": 165902336
+          }
+        },
+        "backward": {
+          "bytes": 16560134408,
+          "phase": "backward",
+          "operator_index": 4467,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 2829991936,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 1376256,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 13753080072,
+          "phase": "optimizer",
+          "operator_index": 11415,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 512,
+      "weight_mode": "native_shared",
+      "attention_tiles_per_layer": 1,
+      "vocab_chunk_rows": [
+        512
+      ],
+      "weight_payload_bytes": 6449813504,
+      "peak": {
+        "bytes": 9578946824,
+        "phase": "vocab",
+        "operator_index": 4627,
+        "op": "vocab_matmul",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 2814267392,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 1376256,
+          "workspace": 165902336
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 9626181896,
+        "phase": "vocab",
+        "operator_index": 4626,
+        "op": "transpose_copy",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 2814267392,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 1376256,
+          "workspace": 213137408
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 47235072,
+        "vocab": 165902336
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 9401499912,
+          "phase": "forward",
+          "operator_index": 4601,
+          "op": "projection_forward",
+          "role": "model.layers.27.mlp.down_proj",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 2802722816,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 1376256,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 9578946824,
+          "phase": "vocab",
+          "operator_index": 4627,
+          "op": "vocab_matmul",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 2814267392,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 1376256,
+            "workspace": 165902336
+          }
+        },
+        "backward": {
+          "bytes": 9378437384,
+          "phase": "backward",
+          "operator_index": 4679,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 2829991936,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 1376256,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 6571383048,
+          "phase": "optimizer",
+          "operator_index": 11627,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 513,
+      "weight_mode": "packed_split",
+      "attention_tiles_per_layer": 3,
+      "vocab_chunk_rows": [
+        512,
+        1
+      ],
+      "weight_payload_bytes": 13631510528,
+      "peak": {
+        "bytes": 16718963392,
+        "phase": "vocab",
+        "operator_index": 4715,
+        "op": "publish_vocab_dx",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 2822915880,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 1378944,
+          "activation": 4,
+          "workspace": 165902348
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 16785093300,
+        "phase": "backward",
+        "operator_index": 4753,
+        "op": "aten.mul.Tensor",
+        "role": "model.norm",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 2835519264,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 1378944,
+          "activation": 0,
+          "workspace": 219428876
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 53526528,
+        "vocab": 165902348
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 16556212912,
+          "phase": "forward",
+          "operator_index": 4680,
+          "op": "aten._to_copy.default",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 2826067752,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 1378944,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 16718963392,
+          "phase": "vocab",
+          "operator_index": 4715,
+          "op": "publish_vocab_dx",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 2822915880,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 1378944,
+            "activation": 4,
+            "workspace": 165902348
+          }
+        },
+        "backward": {
+          "bytes": 16565664424,
+          "phase": "backward",
+          "operator_index": 4753,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 2835519264,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 1378944,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 13753080072,
+          "phase": "optimizer",
+          "operator_index": 12317,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 513,
+      "weight_mode": "native_shared",
+      "attention_tiles_per_layer": 3,
+      "vocab_chunk_rows": [
+        512,
+        1
+      ],
+      "weight_payload_bytes": 6449813504,
+      "peak": {
+        "bytes": 9587598016,
+        "phase": "vocab",
+        "operator_index": 4928,
+        "op": "transpose_copy",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 2822915880,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 1378944,
+          "activation": 4,
+          "workspace": 165902348
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 9641124544,
+        "phase": "vocab",
+        "operator_index": 4928,
+        "op": "transpose_copy",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 2822915880,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 1378944,
+          "activation": 4,
+          "workspace": 219428876
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 53526528,
+        "vocab": 165902348
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 9406976668,
+          "phase": "forward",
+          "operator_index": 4853,
+          "op": "projection_forward",
+          "role": "model.layers.27.mlp.down_proj",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 2808196884,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 1378944,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 9587598016,
+          "phase": "vocab",
+          "operator_index": 4928,
+          "op": "transpose_copy",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 2822915880,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 1378944,
+            "activation": 4,
+            "workspace": 165902348
+          }
+        },
+        "backward": {
+          "bytes": 9383967400,
+          "phase": "backward",
+          "operator_index": 4981,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 2835519264,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 1378944,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 6571383048,
+          "phase": "optimizer",
+          "operator_index": 12545,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 1024,
+      "weight_mode": "packed_split",
+      "attention_tiles_per_layer": 3,
+      "vocab_chunk_rows": [
+        512,
+        512
+      ],
+      "weight_payload_bytes": 13631510528,
+      "peak": {
+        "bytes": 19532253452,
+        "phase": "vocab",
+        "operator_index": 4715,
+        "op": "publish_vocab_dx",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 5634826240,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 2752512,
+          "activation": 4,
+          "workspace": 165908480
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 19610937608,
+        "phase": "backward",
+        "operator_index": 4753,
+        "op": "aten.mul.Tensor",
+        "role": "model.norm",
+        "breakdown_bytes": {
+          "parameters": 812668928,
+          "activations_inputs_and_temporaries": 5659983872,
+          "model_buffers": 256,
+          "packed_weights": 12818841600,
+          "optimizer_state": 97255432,
+          "saved_activation": 2752512,
+          "activation": 0,
+          "workspace": 219435008
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 53526528,
+        "vocab": 165908480
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 19372636424,
+          "phase": "forward",
+          "operator_index": 4680,
+          "op": "aten._to_copy.default",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 5641117696,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 2752512,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 19532253452,
+          "phase": "vocab",
+          "operator_index": 4715,
+          "op": "publish_vocab_dx",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 5634826240,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 2752512,
+            "activation": 4,
+            "workspace": 165908480
+          }
+        },
+        "backward": {
+          "bytes": 19391502600,
+          "phase": "backward",
+          "operator_index": 4753,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 5659983872,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 2752512,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 13753080072,
+          "phase": "optimizer",
+          "operator_index": 12317,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 812668928,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "packed_weights": 12818841600,
+            "optimizer_state": 97255432,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 1024,
+      "weight_mode": "native_shared",
+      "attention_tiles_per_layer": 3,
+      "vocab_chunk_rows": [
+        512,
+        512
+      ],
+      "weight_payload_bytes": 6449813504,
+      "peak": {
+        "bytes": 12400888076,
+        "phase": "vocab",
+        "operator_index": 4928,
+        "op": "transpose_copy",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 5634826240,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 2752512,
+          "activation": 4,
+          "workspace": 165908480
+        }
+      },
+      "peak_with_prepared_workspaces": {
+        "bytes": 12454414604,
+        "phase": "vocab",
+        "operator_index": 4928,
+        "op": "transpose_copy",
+        "role": "lm_head",
+        "breakdown_bytes": {
+          "parameters": 6449813504,
+          "activations_inputs_and_temporaries": 5634826240,
+          "model_buffers": 256,
+          "optimizer_state": 97255432,
+          "transpose": 50331648,
+          "saved_activation": 2752512,
+          "activation": 4,
+          "workspace": 219435008
+        }
+      },
+      "workspace_pools_bytes": {
+        "attention": 53526528,
+        "vocab": 165908480
+      },
+      "phase_peaks": {
+        "forward": {
+          "bytes": 12205598984,
+          "phase": "forward",
+          "operator_index": 4853,
+          "op": "projection_forward",
+          "role": "model.layers.27.mlp.down_proj",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 5605445632,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 2752512,
+            "workspace": 0
+          }
+        },
+        "vocab": {
+          "bytes": 12400888076,
+          "phase": "vocab",
+          "operator_index": 4928,
+          "op": "transpose_copy",
+          "role": "lm_head",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 5634826240,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 50331648,
+            "saved_activation": 2752512,
+            "activation": 4,
+            "workspace": 165908480
+          }
+        },
+        "backward": {
+          "bytes": 12209805576,
+          "phase": "backward",
+          "operator_index": 4981,
+          "op": "aten.mul.Tensor",
+          "role": "model.norm",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 5659983872,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 2752512,
+            "activation": 0,
+            "workspace": 0
+          }
+        },
+        "optimizer": {
+          "bytes": 6571383048,
+          "phase": "optimizer",
+          "operator_index": 12545,
+          "op": "step_increment",
+          "role": "optimizer",
+          "breakdown_bytes": {
+            "parameters": 6449813504,
+            "activations_inputs_and_temporaries": 0,
+            "model_buffers": 256,
+            "optimizer_state": 97255432,
+            "transpose": 0,
+            "saved_activation": 0,
+            "activation": 0,
+            "gradients": 24313856,
+            "workspace": 0
+          }
+        }
+      }
+    }
+  ]
+}
