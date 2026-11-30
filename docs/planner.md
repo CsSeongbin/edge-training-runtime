@@ -15,7 +15,7 @@ Use `--plan-only` to generate JSON plans without building the Android executable
 | `transfer_only.json` | Baseline using offloading and prefetching without activation recomputation |
 | `minimum_transfer.json` | Plan with the lowest total read and write volume |
 | `fastest.json` | Plan with the lowest predicted step latency |
-| `summary.json` | Plan metrics and search status |
+| `summary.json` | Plan metrics, search status, and the `with_overlap` profile flag |
 
 The minimum-transfer plan breaks ties by step latency; the fastest plan breaks ties by transfer volume. Both compare the baseline with feasible recomputation plans that reduce total read and write volume relative to the baseline.
 
@@ -28,6 +28,8 @@ Step latency is a host-side prediction, not a device measurement. Peak memory is
 ### Operator placement
 
 `profile.py` checks the bundle ID and matches the kernel specification for every call against the device profile. It selects the single PU with the lowest measured host latency for each operator and converts idle and overlapped transfer measurements into rates for `read`, `write`, `copy_in`, and `copy_out`.
+
+With the default profile (`with_overlap: true`), the planner applies the selected route's overlap rates during the operator and idle rates between operators. Profiles collected with `workload_bench` and `--no-overlap` (`with_overlap: false`) apply idle rates throughout the step.
 
 Aliased tensors count as one backing allocation. The attention and vocabulary workspace pools are each reserved at their maximum size. Vocabulary weights and the forward projection weights of layer 0 are pinned. When a projection uses a materialized transpose of a row-major weight, the planner pins the original backing weight.
 

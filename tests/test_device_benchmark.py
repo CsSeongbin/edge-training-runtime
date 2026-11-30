@@ -33,9 +33,26 @@ class DeviceBenchmarkTests(unittest.TestCase):
 
     def test_measure_before_scheduling(self):
         p = scheduler_input(self.manifest, self.run)
+        self.assertFalse(p["with_overlap"])
         self.assertEqual(p["tensor_budget_bytes"], 700)
         self.assertEqual(next(iter(p["kernel_costs"].values()))[0]["host_ns"], 7)
         self.assertEqual(p["idle"]["load"]["bytes_per_second"], (24<<20)*1e9/20)
+
+    def test_collects_overlap_in_both_directions(self):
+        run = deepcopy(self.run)
+        run["with_overlap"] = True
+        key, = run["kernels"]
+        durations = {"load": 40, "offload": 50}
+        run["kernels"][key][0]["overlap"] = {
+            direction: [dict(row, wall_ns=duration, memcpy_ns=18, concurrent_calls=1)
+                        for row in run["idle"][direction]]
+            for direction, duration in durations.items()
+        }
+        profile = scheduler_input(self.manifest, run)
+        self.assertTrue(profile["with_overlap"])
+        for direction, duration in durations.items():
+            rate = profile["kernel_costs"][key][0]["overlap"][direction]
+            self.assertEqual(rate["bytes_per_second"], (24 << 20) * 1e9 / duration)
 
     def test_fail_closed(self):
         for field, value in (("kernels", {}), ("graphs", []), ("manifest_id", "other"),

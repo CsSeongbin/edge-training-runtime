@@ -8,6 +8,7 @@
 #include <iostream>
 #include <set>
 #include <sstream>
+#include <string_view>
 #include <sys/stat.h>
 #include <thread>
 #include <unistd.h>
@@ -232,18 +233,21 @@ int main(int argc,char** argv) {
         if((argc==3 || argc==4) && std::string(argv[1])=="--ready-memory") {
             std::cout<<deployed_memory(argv[2],argc==4?argv[3]:nullptr).dump()<<'\n';return 0;
         }
-        check(argc==6 || (argc==7 && std::string(argv[6])=="--overlap"),
-              "usage: workload_bench MANIFEST BACKEND.so|--transfer-only NEW_SCRATCH IO_CORE COPY_CORE [--overlap]");
+        const std::string_view overlap_option = argc == 7 ? argv[6] : "";
+        check(argc == 6 || (argc == 7 && (overlap_option == "--overlap" || overlap_option == "--no-overlap")),
+              "usage: workload_bench MANIFEST BACKEND.so|--transfer-only NEW_SCRATCH IO_CORE COPY_CORE [--overlap|--no-overlap]");
+        const bool transfer_only = std::string_view(argv[2]) == "--transfer-only";
+        const bool with_overlap = !transfer_only && overlap_option != "--no-overlap";
         std::ifstream file(argv[1]);
         auto manifest=Json::parse(file);
         Json result={{"manifest_id",manifest.at("id")},{"device",device_build()},
                      {"transfer_backend",std::string(implementation())},
-                     {"transfer_config",manifest.at("transfer")},{"schema",1},{"with_overlap",argc==7},
+                     {"transfer_config",manifest.at("transfer")},{"schema",1},{"with_overlap",with_overlap},
                      {"io_core",std::stoi(argv[4])},{"copy_core",std::stoi(argv[5])}};
         result["memory"]["before"]=snapshot();
         std::unique_ptr<void,decltype(&dlclose)> library(nullptr,dlclose);
         std::unique_ptr<bench::Backend> backend;
-        if (std::string(argv[2])!="--transfer-only") {
+        if (!transfer_only) {
             library.reset(dlopen(argv[2],RTLD_NOW|RTLD_LOCAL));
             if (!library) throw std::runtime_error(dlerror());
             auto create=reinterpret_cast<bench::Backend*(*)()>(dlsym(library.get(),"workload_backend_v1"));
@@ -271,7 +275,7 @@ int main(int argc,char** argv) {
                         times.push_back(elapsed_ns(begin));
                     }
                     Json row={{"pu",route.pu},{"kernel",route.kernel},{"host_ns",times}};
-                    if(argc==7) row["overlap"]=xfer.measure(route.execute);
+                    if (with_overlap) row["overlap"]=xfer.measure(route.execute);
                     rows.push_back(std::move(row));
                 }
             }

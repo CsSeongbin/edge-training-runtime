@@ -3,7 +3,7 @@ from dataclasses import replace
 from training_workload.benchmark.bundle import kernel_spec
 from training_workload.planner.profile import benchmark_problem
 from training_workload.planner.search import Recipe, rewrite, search
-from training_workload.planner.transfer import MIB, Op, Rates, Storage, Workload
+from training_workload.planner.transfer import ALIGN, MIB, Op, Rates, Storage, Workload
 
 rates = Rates(dict(read=1, write=1, copy_in=1, copy_out=1), {})
 
@@ -48,6 +48,25 @@ class Planning(unittest.TestCase):
         self.assertEqual(r["fastest"]["targets"], ["act"])
         self.assertEqual(r["fastest"]["stall_ns"], 0)
 
+    def test_search_accounts_for_overlap_costs_by_default(self):
+        work = Workload([
+            Op("produce", 100, "cpu", "forward", ("input",), ("act",), kernel="mul"),
+            Op("forward", 15_000, "gpu", "forward", profile="slow-copy"),
+            Op("peak", 1000, "gpu", "forward", writes=("scratch",)),
+            Op("backward", 15_000, "gpu", "backward", profile="slow-copy"),
+            Op("consume", 100, "cpu", "backward", ("act",)),
+        ], dict(input=Storage(ALIGN, initial=True, pinned=True), act=Storage(ALIGN),
+                scratch=Storage(2 * ALIGN, pinned=True)))
+        slow = dict(rates.idle, copy_in=0.2, copy_out=0.2)
+        budget = 3 * ALIGN
+        idle = search(work, rates, budget, ALIGN)["transfer_only"]
+        overlap = search(work, Rates(rates.idle, {"slow-copy": slow}), budget, ALIGN)["transfer_only"]
+        self.assertEqual(idle["total_bytes"], 2 * ALIGN)
+        self.assertEqual(overlap["total_bytes"], idle["total_bytes"])
+        self.assertEqual(overlap["peak_bytes"], budget)
+        self.assertEqual(idle["stall_ns"], 0)
+        self.assertGreater(overlap["stall_ns"], 0)
+
     def test_shared_outputs_and_dependency_order(self):
         stores = {k:Storage(4096, initial=(k=="x")) for k in ("x","a","b","c")}
         w = Workload([Op("ab",10,"cpu","forward",("x",),("a","b")),
@@ -73,8 +92,20 @@ class Planning(unittest.TestCase):
                        tensor_budget_bytes=16384,transfer_config=dict(payload_bytes=4096,load_request_bytes=4096,
                        load_qd=1,offload_request_bytes=4096,offload_qd=1,memcpy_bytes=4096))
         w, measured, budget, staging, fixed = benchmark_problem(graph,profile)
+        self.assertEqual(measured.measured, {})
         self.assertAlmostEqual(1/measured.idle["read"]+1/measured.idle["copy_in"],1)
         self.assertEqual(search(w,measured,budget,staging,fixed=fixed)["fastest"]["peak_bytes"],12288)
+
+        slowed = dict(sample, bytes_per_second=5e8, memcpy_ns=5000)
+        profile["with_overlap"] = True
+        profile["kernel_costs"]["a"][0]["overlap"] = dict(load=slowed, offload=slowed)
+        w, measured, *_ = benchmark_problem(graph, profile)
+        during = measured.curves(w.reference, aware=True)
+        idle = measured.curves(w.reference, aware=False)
+        for phase in ("copy_in", "copy_out"):
+            self.assertAlmostEqual(during[phase].service(w.reference.end), 6000)
+            self.assertAlmostEqual(idle[phase].service(w.reference.end), 30000)
+
         graph["tensors"]["x"]["shape"] = [512]
         with self.assertRaisesRegex(ValueError, "Kernel specification mismatch"):
             benchmark_problem(graph, profile)

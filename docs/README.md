@@ -36,7 +36,7 @@ To build and run on a device, set `ANDROID_NDK_HOME` to your Android NDK directo
 training-plan examples/smoke/graph.json examples/smoke/profile.json out/smoke --plan-only
 ```
 
-The smoke example contains two consecutive CPU negation operators and a synthetic profile. It is intended to check buffer bindings, not benchmark performance.
+The smoke example contains two consecutive CPU negation operators and synthetic idle and overlap measurements to exercise planning and buffer bindings.
 
 With the NDK installed, omit `--plan-only` to build an executable with the plan embedded:
 
@@ -101,6 +101,8 @@ training-analyze --model llama-3.2-3b --seq 1024 \
 ```
 
 Build the benchmark bundle and profile the kernels and transfers on the target device. Use a production profile after checking the complete graph and binding its model buffers. The bundled backend can produce that profile in all-resident mode for a supported graph that fits in memory. [Production profiling](benchmark.md#prepare-a-resident-workload)
+
+Profiling includes transfers during kernel execution by default. Use `workload_bench` with `--no-overlap` to generate a contention-unaware profile based on idle transfer rates.
 
 ```sh
 training-collect out/device-bench/manifest.json out/device-bench/run.json out/scheduler-input.json

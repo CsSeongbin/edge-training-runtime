@@ -17,7 +17,7 @@ cmake --build build
 Copy the benchmark executable, manifest, and backend library to the device along with the matching NDK `libc++_shared.so` and any device-specific dependencies. Run the following commands on the device:
 
 ```sh
-# Kernel diagnostics and idle transfer throughput with the bundled adapter
+# Kernel timings and both idle and overlapped throughput with the bundled adapter
 WORKLOAD_NATIVE_CONFIG=./device-config.json \
     ./workload_bench manifest.json ./libworkload_backend.so ./new-scratch.bin 4 3 > diagnostic.json
 
@@ -25,9 +25,9 @@ WORKLOAD_NATIVE_CONFIG=./device-config.json \
 ./workload_bench manifest.json --transfer-only ./new-scratch.bin 4 3 > idle.json
 ```
 
-The default benchmark measures standalone kernel latency and idle load/offload throughput. Append `--overlap` to the first command to also measure transfers during kernel execution.
+The default benchmark measures standalone kernel latency and load/offload throughput both at idle and during kernel execution. Pass `--no-overlap` after `COPY_CORE` to collect idle-only transfer rates for a contention-unaware plan. `--overlap` explicitly selects the default. The `--transfer-only` command always measures idle transfers.
 
-The last two arguments specify CPU affinity for the UFS and memcpy workers, respectively. Set either to `-1` to retain its existing affinity. The benchmark creates a new scratch file on the storage under test rather than opening an existing file. Allow sufficient free space; the write test performs actual storage writes. The harness does not pre-exhaust WriteBooster or change device frequencies.
+The `IO_CORE` and `COPY_CORE` arguments specify CPU affinity for the UFS and memcpy workers, respectively. Set either to `-1` to retain its existing affinity. The benchmark creates a new scratch file on the storage under test rather than opening an existing file. Allow sufficient free space; the write test performs actual storage writes. The harness does not pre-exhaust WriteBooster or change device frequencies.
 
 ### Optimized build
 
@@ -43,7 +43,7 @@ Copy the production backend's `run.json` back to the host and run the collector 
 python collect.py manifest.json run.json scheduler-input.json
 ```
 
-The collector writes a scheduler input only after validating the device and backend, production graph READY state, memory samples, bidirectional transfer measurements, and at least one measured route for every required kernel. Profiles collected with `--overlap` must also contain all required overlap samples.
+The collector writes a scheduler input after validating the device and backend, production graph READY state, memory samples, bidirectional transfer measurements, and at least one measured route for every required kernel. A default run sets `with_overlap: true` and requires overlap samples for every measured route. An idle-only run sets `with_overlap: false`.
 
 The bundled adapter's `diagnostic.json` contains per-kernel and transfer results for inspection. The collector requires production mode, which verifies the full workload's routes and bindings.
 
@@ -74,7 +74,7 @@ The bundle ID ties together `graph.json`, `manifest.json`, `run.json`, and `sche
 
 The manifest groups calls by identical operator role, input/output order, shape, dtype, aliasing, layout, chunk geometry, and operator arguments in `kernels`. The `calls` field retains the original execution order and call counts.
 
-Each supported route is warmed up once with prepared inputs, then measured three times from host submission to synchronous completion. The optional overlap test repeatedly executes the same kernel while measuring transfer service rates over that interval. With `--overlap`, each route is tested with three additional repetitions in each transfer direction.
+Each supported route is warmed up once with prepared inputs, then measured three times from host submission to synchronous completion. By default, the benchmark also repeatedly executes the same kernel while measuring transfer throughput, with three samples per direction for each route.
 
 ### Transfer throughput
 

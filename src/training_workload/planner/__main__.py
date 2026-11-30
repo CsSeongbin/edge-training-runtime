@@ -28,6 +28,7 @@ def main():
     graph, profile = json.loads(args.graph.read_bytes()), json.loads(args.profile.read_bytes())
     work, rates, budget, staging, fixed = benchmark_problem(graph, profile)
     result = search(work, rates, budget, staging, fixed=fixed, max_plans=args.max_plans)
+    result["with_overlap"] = profile["with_overlap"]
     save(result, args.output)
     if not args.plan_only:
         from training_workload.runtime.build import emit
